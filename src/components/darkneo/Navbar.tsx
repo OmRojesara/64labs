@@ -1,143 +1,122 @@
 "use client";
 
-import { Terminal, Rocket, Check, Menu, X } from "lucide-react";
+import Image from "next/image";
+import Link from "next/link";
+import { Menu, X } from "lucide-react";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 
+const navigation = [
+  { href: "/designs", label: "Designs" },
+  { href: "/about", label: "About" },
+  { href: "/products", label: "Products" },
+];
+
 export default function Navbar() {
-  const [isSubmitted, setIsSubmitted] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   return (
-    <div className="w-full relative">
-      {/* Dark Nav */}
-      <nav className="w-full bg-[var(--color-obsidian)] border-b-2 border-[var(--color-sand)] px-4 py-4 flex items-center justify-between z-40 relative">
-        
-        {/* Left Side: Logo + Desktop Form */}
-        <div className="flex items-center gap-8">
-          
-          {/* Logo */}
-          <div className="flex items-center gap-1 md:gap-1.5 z-50 select-none">
-            <img src="/64.png" alt="64" className="h-8 md:h-11 w-auto pointer-events-none select-none object-contain" draggable="false" />
-            <span className="font-sans text-xl md:text-3xl font-bold tracking-tight text-[#DCC0A6] relative top-[1px] md:top-[2px]">Labs</span>
-          </div>
+    <header className="sticky top-0 z-40 border-b border-[var(--color-ink)]/10 bg-[var(--color-ivory)]/95 backdrop-blur">
+      <nav
+        aria-label="Main navigation"
+        className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 md:px-8"
+      >
+        <Link
+          href="/"
+          className="flex items-center gap-2"
+          aria-label="64Labs home"
+          onClick={() => setIsMobileMenuOpen(false)}
+        >
+          <Image
+            src="/64.png"
+            alt=""
+            width={40}
+            height={40}
+            className="h-9 w-9 object-contain"
+            priority
+          />
+          <span className="text-xl font-bold tracking-tight text-[var(--color-ink)]">
+            Labs
+          </span>
+        </Link>
 
-          {/* Desktop Waitlist Form */}
-          <div className="hidden xl:flex items-center">
-            {isSubmitted ? (
-              <div className="flex flex-col gap-0.5 text-left">
-                <div className="flex items-center gap-2 text-[var(--color-burnt-orange)] font-bold text-sm">
-                  <Check className="w-4 h-4" />
-                  <span>You're on the list.</span>
-                </div>
-                <p className="text-xs text-[var(--color-sand)] opacity-70">
-                  We'll let you know when we launch new products or open new partnerships.
-                </p>
-              </div>
-            ) : (
-              <form 
-                onSubmit={(e) => { 
-                  e.preventDefault(); 
-                  setIsSubmitted(true); 
-                }} 
-                className="flex items-center gap-2"
+        <div className="hidden items-center gap-8 md:flex">
+          {navigation.map((item) => {
+            const isActive = pathname === item.href;
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={isActive ? "page" : undefined}
+                className={`text-sm font-semibold transition-colors hover:text-[var(--color-terracotta)] ${
+                  isActive
+                    ? "text-[var(--color-terracotta)]"
+                    : "text-[var(--color-ink)]"
+                }`}
               >
-                <input 
-                  type="email" 
-                  required
-                  placeholder="Join waitlist - Enter your email!" 
-                  className="w-72 bg-[var(--color-obsidian)] border-2 border-[var(--color-sand)] rounded-none px-3 py-1.5 text-sm font-sans text-[var(--color-sand)] placeholder:text-[var(--color-sand)] placeholder:opacity-50 focus:outline-none focus:ring-2 focus:ring-[var(--color-burnt-orange)] neo-shadow-hover transition-all"
-                />
-                <button 
-                  type="submit" 
-                  className="bg-[var(--color-burnt-orange)] text-[var(--color-obsidian)] border-2 border-[var(--color-sand)] rounded-none px-4 py-1.5 font-bold text-sm neo-shadow-sand hover:neo-shadow-sand active:shadow-none active:translate-y-1 transition-all"
-                >
-                  Notify Me
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-
-        {/* Right Side: Desktop Nav Buttons & Mobile Menu Toggle */}
-        <div className="flex items-center gap-4">
-          {/* Desktop Navigation Buttons */}
-          <div className="hidden xl:flex items-center gap-4 p-2">
-            <button className="flex items-center justify-center gap-2 bg-[var(--color-obsidian)] text-[var(--color-sand)] border-2 border-[var(--color-sand)] rounded-none px-3 py-1.5 text-xs font-bold neo-shadow hover:neo-shadow-hover active:shadow-none active:translate-y-1 transition-all whitespace-nowrap">
-              <Terminal className="w-4 h-4" />
-              What We Build
-            </button>
-            <button className="flex items-center justify-center gap-2 bg-[var(--color-sand)] text-[var(--color-obsidian)] border-2 border-[var(--color-sand)] rounded-none px-4 py-1.5 text-xs font-bold neo-shadow hover:neo-shadow-hover active:shadow-none active:translate-y-1 transition-all whitespace-nowrap">
-              <Rocket className="w-4 h-4" />
-              Work With Us
-            </button>
-          </div>
-
-          {/* Mobile Menu Toggle */}
-          <button 
-            className="xl:hidden flex items-center justify-center p-2 text-[var(--color-sand)] hover:text-[var(--color-burnt-orange)] transition-colors z-50 relative"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                {item.label}
+              </Link>
+            );
+          })}
+          <Link
+            href="/contact"
+            className="neo-shadow-terracotta border border-[var(--color-terracotta)] bg-[var(--color-terracotta)] px-5 py-2.5 text-sm font-bold text-white transition"
           >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
+            Let&apos;s talk
+          </Link>
         </div>
+
+        <button
+          type="button"
+          className="inline-flex items-center justify-center p-2 text-[var(--color-ink)] md:hidden"
+          aria-label={isMobileMenuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={isMobileMenuOpen}
+          aria-controls="mobile-navigation"
+          onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
+        >
+          {isMobileMenuOpen ? (
+            <X className="h-6 w-6" />
+          ) : (
+            <Menu className="h-6 w-6" />
+          )}
+        </button>
       </nav>
 
-      {/* Mobile Menu Dropdown */}
       {isMobileMenuOpen && (
-        <div className="xl:hidden absolute top-full left-0 w-full bg-[var(--color-obsidian)] border-b-2 border-[var(--color-sand)] flex flex-col items-center gap-6 p-6 z-30 animate-in slide-in-from-top-4 fade-in duration-200">
-          
-          {/* Mobile Waitlist Form */}
-          <div className="w-full flex flex-col justify-center items-center">
-            {isSubmitted ? (
-              <div className="flex flex-col gap-1 items-center text-center">
-                <div className="flex items-center gap-2 text-[var(--color-burnt-orange)] font-bold text-sm">
-                  <Check className="w-4 h-4" />
-                  <span>You're on the list.</span>
-                </div>
-                <p className="text-xs text-[var(--color-sand)] opacity-70">
-                  We'll let you know when we launch new products or open new partnerships.
-                </p>
-              </div>
-            ) : (
-              <form 
-                onSubmit={(e) => { 
-                  e.preventDefault(); 
-                  setIsSubmitted(true); 
-                }} 
-                className="flex flex-col gap-3 w-full max-w-sm"
-              >
-                <input 
-                  type="email" 
-                  required
-                  placeholder="Join waitlist - Enter your email!" 
-                  className="w-full bg-[var(--color-obsidian)] border-2 border-[var(--color-sand)] rounded-none px-4 py-3 text-base font-sans text-[var(--color-sand)] placeholder:text-[var(--color-sand)] placeholder:opacity-50 focus:outline-none focus:ring-2 focus:ring-[var(--color-burnt-orange)] transition-all text-center"
-                />
-                <button 
-                  type="submit" 
-                  className="w-full bg-[var(--color-burnt-orange)] text-[var(--color-obsidian)] border-2 border-[var(--color-sand)] rounded-none px-4 py-3 font-bold text-base neo-shadow-sand hover:neo-shadow-sand active:shadow-none active:translate-y-1 transition-all"
+        <div
+          id="mobile-navigation"
+          className="border-t border-[var(--color-ink)]/10 bg-[var(--color-ivory)] px-5 py-5 md:hidden"
+        >
+          <div className="mx-auto flex max-w-7xl flex-col gap-1">
+            {navigation.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={`px-3 py-3 text-sm font-semibold ${
+                    isActive
+                      ? "bg-[var(--color-sage)] text-[var(--color-ink)]"
+                      : "text-[var(--color-ink)]"
+                  }`}
                 >
-                  Notify Me
-                </button>
-              </form>
-            )}
+                  {item.label}
+                </Link>
+              );
+            })}
+            <Link
+              href="/contact"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="mt-2 bg-[var(--color-terracotta)] px-4 py-3 text-center text-sm font-bold text-white"
+            >
+              Let&apos;s talk
+            </Link>
           </div>
-
-          <div className="w-full h-px bg-[var(--color-sand)] opacity-20"></div>
-
-          {/* Mobile Navigation Buttons */}
-          <div className="flex flex-col items-center gap-4 w-full max-w-sm pb-2">
-            <button className="w-full flex items-center justify-center gap-2 bg-[var(--color-obsidian)] text-[var(--color-sand)] border-2 border-[var(--color-sand)] rounded-none px-3 py-3 text-sm font-bold neo-shadow hover:neo-shadow-hover active:shadow-none active:translate-y-1 transition-all whitespace-nowrap">
-              <Terminal className="w-5 h-5" />
-              What We Build
-            </button>
-            <button className="w-full flex items-center justify-center gap-2 bg-[var(--color-sand)] text-[var(--color-obsidian)] border-2 border-[var(--color-sand)] rounded-none px-4 py-3 text-sm font-bold neo-shadow hover:neo-shadow-hover active:shadow-none active:translate-y-1 transition-all whitespace-nowrap">
-              <Rocket className="w-5 h-5" />
-              Work With Us
-            </button>
-          </div>
-
         </div>
       )}
-    </div>
+    </header>
   );
 }
