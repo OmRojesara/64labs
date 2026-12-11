@@ -18,36 +18,35 @@ export default function JourneySection() {
   ];
 
   return (
-    <section className="w-full border-b-2 border-[var(--color-sand)] py-24 px-4 flex flex-col items-center">
-      
-      <div className="text-center mb-16">
-        <h2 className="font-mono text-3xl md:text-4xl font-bold tracking-tight text-[var(--color-sand)] mb-4">
-          How We Build
-        </h2>
-      </div>
-
-      <div className="w-full max-w-[1200px] grid grid-cols-1 md:grid-cols-3 gap-8 px-4">
-        {steps.map((step, idx) => (
-          <div 
-            key={idx}
-            className="bg-[var(--color-obsidian)] border-2 border-[var(--color-sand)] rounded-none p-8 flex flex-col gap-4 neo-shadow hover:neo-shadow-hover cursor-pointer"
-          >
-            <div className="flex items-center gap-3 mb-2">
-              <div className="w-8 h-8 border-2 border-[var(--color-sand)] bg-[var(--color-burnt-orange)] text-[var(--color-obsidian)] flex items-center justify-center font-mono font-bold text-sm">
-                {step.number}
-              </div>
-              <h3 className="font-sans font-bold text-lg text-[var(--color-sand)]">
+    <section className="bg-[var(--color-ivory)] px-6 py-20 md:py-28">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-12 max-w-2xl md:mb-16">
+          <p className="mb-3 font-mono text-xs font-bold uppercase tracking-[0.2em] text-[var(--color-terracotta)]">
+            How we work
+          </p>
+          <h2 className="text-3xl font-bold tracking-tight text-[var(--color-ink)] md:text-5xl">
+            From first sketch to what&apos;s next.
+          </h2>
+        </div>
+        <div className="grid gap-5 md:grid-cols-3">
+          {steps.map((step) => (
+            <article
+              key={step.number}
+              className="neo-shadow flex min-h-64 flex-col border border-[var(--color-ink)]/10 bg-[var(--color-sage)] p-7 md:p-8"
+            >
+              <span className="mb-12 font-mono text-sm font-bold text-[var(--color-terracotta)]">
+                {step.number.padStart(2, "0")}
+              </span>
+              <h3 className="mb-3 text-xl font-bold text-[var(--color-ink)]">
                 {step.title}
               </h3>
-            </div>
-            
-            <p className="font-sans text-[var(--color-sand)] text-sm leading-relaxed opacity-80">
-              {step.desc}
-            </p>
-          </div>
-        ))}
+              <p className="text-sm leading-6 text-[var(--color-muted)]">
+                {step.desc}
+              </p>
+            </article>
+          ))}
+        </div>
       </div>
-
     </section>
   );
 }
