@@ -11,12 +11,12 @@ export default function StickyChat() {
       
       {/* The Popup Menu */}
       {isOpen && (
-        <div className="bg-[var(--color-obsidian)] border-2 border-[var(--color-sand)] p-4 flex flex-col gap-2 neo-shadow animate-in slide-in-from-bottom-2 fade-in duration-200">
+        <div className="neo-shadow flex flex-col gap-2 border border-[var(--color-ink)]/15 bg-[var(--color-ivory)] p-4 animate-in slide-in-from-bottom-2 fade-in duration-200">
           <a 
             href="https://linkedin.com/company/64labs" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="flex items-center gap-3 px-4 py-2 hover:bg-[var(--color-sand)] hover:text-[var(--color-obsidian)] text-[var(--color-sand)] transition-colors font-mono text-sm font-bold border-2 border-transparent hover:border-[var(--color-obsidian)]"
+            className="flex items-center gap-3 border border-transparent px-4 py-2 font-mono text-sm font-bold text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)] hover:bg-[var(--color-sage)]"
           >
             <Link className="w-4 h-4" />
             LinkedIn
@@ -25,7 +25,7 @@ export default function StickyChat() {
             href="https://instagram.com/64labs" 
             target="_blank" 
             rel="noopener noreferrer"
-            className="flex items-center gap-3 px-4 py-2 hover:bg-[var(--color-sand)] hover:text-[var(--color-obsidian)] text-[var(--color-sand)] transition-colors font-mono text-sm font-bold border-2 border-transparent hover:border-[var(--color-obsidian)]"
+            className="flex items-center gap-3 border border-transparent px-4 py-2 font-mono text-sm font-bold text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)] hover:bg-[var(--color-sage)]"
           >
             <Globe className="w-4 h-4" />
             Instagram
@@ -36,13 +36,14 @@ export default function StickyChat() {
       {/* The Square Sticky Button */}
       <button 
         onClick={() => setIsOpen(!isOpen)}
-        className="w-14 h-14 bg-[var(--color-obsidian)] border-2 border-[var(--color-sand)] flex items-center justify-center neo-shadow hover:neo-shadow-hover active:shadow-none active:translate-y-1 transition-all"
-        aria-label="Toggle chat menu"
+        className="neo-shadow-hover flex h-14 w-14 items-center justify-center border border-[var(--color-ink)]/20 bg-[var(--color-ivory)] text-[var(--color-ink)] transition-all"
+        aria-label={isOpen ? "Close social links" : "Open social links"}
+        aria-expanded={isOpen}
       >
         {isOpen ? (
-          <X className="w-6 h-6 text-[var(--color-sand)]" />
+          <X className="h-6 w-6" />
         ) : (
-          <MessageSquare className="w-6 h-6 text-[var(--color-sand)]" />
+          <MessageSquare className="h-6 w-6 text-[var(--color-terracotta)]" />
         )}
       </button>
 
