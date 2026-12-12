@@ -18,10 +18,10 @@ export default function JourneySection() {
   ];
 
   return (
-    <section className="w-full border-b-2 border-[var(--color-sand)] py-24 px-4 flex flex-col items-center">
+    <section id="how-we-build" className="w-full bg-[var(--color-lavender)]/45 border-b-2 border-[var(--color-ink)]/20 py-24 px-4 flex flex-col items-center">
       
       <div className="text-center mb-16">
-        <h2 className="font-mono text-3xl md:text-4xl font-bold tracking-tight text-[var(--color-sand)] mb-4">
+        <h2 className="font-mono text-3xl md:text-4xl font-bold tracking-tight text-[var(--color-ink)] mb-4">
           How We Build
         </h2>
       </div>
@@ -30,18 +30,18 @@ export default function JourneySection() {
         {steps.map((step, idx) => (
           <div 
             key={idx}
-            className="bg-[var(--color-obsidian)] border-2 border-[var(--color-sand)] rounded-none p-8 flex flex-col gap-4 neo-shadow hover:neo-shadow-hover cursor-pointer"
+            className="bg-[var(--color-lavender)] border-2 border-[var(--color-ink)]/20 rounded-none p-8 flex flex-col gap-4 neo-shadow hover:neo-shadow-hover cursor-pointer"
           >
             <div className="flex items-center gap-3 mb-2">
-              <div className="w-8 h-8 border-2 border-[var(--color-sand)] bg-[var(--color-burnt-orange)] text-[var(--color-obsidian)] flex items-center justify-center font-mono font-bold text-sm">
+              <div className="w-8 h-8 border-2 border-[var(--color-ink)] bg-[var(--color-amber)] text-[var(--color-ink)] flex items-center justify-center font-mono font-bold text-sm">
                 {step.number}
               </div>
-              <h3 className="font-sans font-bold text-lg text-[var(--color-sand)]">
+              <h3 className="font-sans font-bold text-lg text-[var(--color-ink)]">
                 {step.title}
               </h3>
             </div>
             
-            <p className="font-sans text-[var(--color-sand)] text-sm leading-relaxed opacity-80">
+            <p className="font-sans text-[var(--color-ink)] text-sm leading-relaxed opacity-80">
               {step.desc}
             </p>
           </div>
