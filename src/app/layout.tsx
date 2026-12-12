@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
-import { GeistSans } from "geist/font";
-import { GeistMono } from "geist/font/mono";
+import { Geist, Space_Mono } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/providers/SmoothScroll";
-import Navbar from "@/components/darkneo/Navbar";
-import FooterBanner from "@/components/darkneo/FooterBanner";
-import StickyChat from "@/components/darkneo/StickyChat";
+
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+
+const spaceMono = Space_Mono({
+  variable: "--font-space-mono",
+  subsets: ["latin"],
+  weight: ["400", "700"],
+});
 
 export const metadata: Metadata = {
-  title: {
-    default: "64Labs | Products we believe in",
-    template: "%s | 64Labs",
-  },
-  description:
-    "64Labs builds AI-first products and partners with teams to turn ideas into enduring businesses.",
+  title: "64Labs",
+  description: "An AI-native product company.",
 };
 
 export default function RootLayout({
@@ -22,17 +25,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable}`}>
+    <html lang="en" className={`${geistSans.variable} ${spaceMono.variable}`}>
       <body
-        className={`${GeistSans.variable} ${GeistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${spaceMono.variable} antialiased`}
       >
         <SmoothScroll>
-          <div className="min-h-screen">
-            <Navbar />
-            {children}
-            <FooterBanner />
-            <StickyChat />
-          </div>
+          {children}
         </SmoothScroll>
       </body>
     </html>
